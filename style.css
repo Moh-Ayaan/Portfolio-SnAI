@@ -1,0 +1,964 @@
+/* ==========================================================================
+   MOHAMMED AYAAN — PERSONAL PORTFOLIO STYLESHEET
+   Pure CSS (no frameworks, no build tools, no JavaScript).
+   Organized into clear chapters so every concept is easy to explain in viva.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CSS CUSTOM PROPERTIES (VARIABLES)
+   Defining colours, fonts, and spacing in :root keeps the design consistent
+   and makes future updates a one-line change.
+   -------------------------------------------------------------------------- */
+:root {
+  /* Core palette (Tokyo Night / Nord / Dracula inspired) */
+  --bg-main: #12141E;
+  --bg-card: #1C2030;
+  --bg-nav: #161925;
+  --text-primary: #E6E8F4;
+  --text-secondary: #A2A9C0;
+  --accent-blue: #9DBBFF;
+  --accent-purple: #C5A8FF;
+  --accent-green: #A7D69A;
+  --border-color: #303448;
+
+  /* Derived subtle surfaces & shadows */
+  --bg-nav-glass: rgba(22, 25, 37, 0.88);
+  --bg-surface-soft: rgba(18, 20, 30, 0.55);
+  --glow-blue: rgba(157, 187, 255, 0.12);
+  --glow-purple: rgba(197, 168, 255, 0.08);
+  --grid-line: rgba(157, 187, 255, 0.045);
+
+  /* Muted macOS-style window dots for the hero terminal */
+  --dot-red: #D07A80;
+  --dot-yellow: #D6BA7C;
+  --dot-green: #8EC089;
+
+  /* Typography */
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, 'Liberation Mono', monospace;
+
+  /* Layout & spacing tokens */
+  --container-max: 1260px;
+  --nav-height: 72px;
+  --section-gap: clamp(4.5rem, 7vw, 6rem); /* ~72px–96px */
+  --grid-gap: 24px;
+  --card-padding: clamp(1.5rem, 2.5vw, 2rem); /* 24px–32px */
+  --radius: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   2. RESET & BASE STYLES
+   box-sizing: border-box ensures padding and borders are included inside
+   an element's declared width, making grids and sizing predictable.
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Keeps anchored section headings from hiding under the sticky navbar */
+  scroll-padding-top: calc(var(--nav-height) + 24px);
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-mono);
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  line-height: 1.7;
+  font-size: 0.95rem;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* Accessible keyboard focus indicator */
+:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Skip link stays off-screen until a keyboard user tabs to it */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  padding: 10px 16px;
+  background-color: var(--accent-blue);
+  color: var(--bg-main);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: top 150ms ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* --------------------------------------------------------------------------
+   3. REUSABLE LAYOUT & TYPOGRAPHY HELPERS
+   -------------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.page-section {
+  padding-block: calc(var(--section-gap) / 2);
+}
+
+.terminal-prompt {
+  color: var(--accent-green);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  margin-bottom: 0.9rem;
+}
+
+.section-heading {
+  font-size: clamp(1.75rem, 2.8vw, 2.375rem); /* ~28px–38px */
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin-bottom: 1.25rem;
+}
+
+.card-heading {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  margin-bottom: 1.25rem;
+}
+
+.body-copy {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.75;
+  max-width: 62ch;
+}
+
+.body-copy + .body-copy {
+  margin-top: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   4. STICKY NAVIGATION BAR
+   position: sticky keeps the bar pinned at the top while scrolling without
+   removing it from the normal document flow.
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--bg-nav); /* Solid fallback */
+  background-color: var(--bg-nav-glass);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.nav {
+  min-height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-block: 0.75rem;
+}
+
+.nav-logo {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent-blue);
+  letter-spacing: -0.02em;
+  transition: color 180ms ease;
+}
+
+.nav-logo:hover {
+  color: var(--accent-purple);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+}
+
+.nav-links a {
+  position: relative;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  padding-block: 4px;
+  transition: color 180ms ease;
+}
+
+/* Animated underline created with the ::after pseudo-element */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--accent-blue);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms ease;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: var(--text-primary);
+}
+
+.nav-links a:hover::after,
+.nav-links a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* --------------------------------------------------------------------------
+   5. HERO SECTION & SUBTLE ANIMATED GRID BACKGROUND
+   min-height accounts for the sticky navbar so the hero sits comfortably
+   inside 80–90% of a MacBook viewport.
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  min-height: calc(88vh - var(--nav-height));
+  display: flex;
+  align-items: center;
+  padding-block: clamp(4rem, 7vh, 5.5rem);
+  overflow: hidden;
+}
+
+/* Faint technical grid drawn with CSS gradients (zero images or canvas) */
+.hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  /* Radial gradient mask fades the grid smoothly into the page background */
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 35%, transparent 100%);
+  animation: grid-drift 28s linear infinite;
+}
+
+.hero-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: center;
+  gap: clamp(2.5rem, 4vw, 4rem);
+}
+
+.hero-name {
+  font-size: clamp(2.4rem, 4.6vw, 4.25rem); /* ~38px mobile → 68px desktop */
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  color: var(--text-primary);
+  margin-bottom: 1.25rem;
+}
+
+.hero-role {
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  font-weight: 500;
+  color: var(--accent-blue);
+  margin-bottom: 1.5rem;
+}
+
+.hero-tagline {
+  color: var(--text-secondary);
+  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+  line-height: 1.75;
+  margin-bottom: 2.25rem;
+}
+
+.tagline-row {
+  display: block;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  animation: fade-rise 220ms ease-out 380ms both;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.45rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  transition: transform 180ms ease, background-color 180ms ease,
+    border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.btn-primary {
+  background-color: var(--accent-blue);
+  color: var(--bg-main);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-purple);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--glow-purple);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   6. DECORATIVE 3D TERMINAL WINDOW
+   perspective on the parent wrapper gives rotateX / rotateY true depth.
+   -------------------------------------------------------------------------- */
+.terminal-stage {
+  perspective: 1100px;
+}
+
+.terminal-window {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  /* Subtle resting angle that straightens on hover */
+  transform: rotateY(-7deg) rotateX(3deg);
+  transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+}
+
+.terminal-stage:hover .terminal-window {
+  transform: rotateY(0deg) rotateX(0deg) translateY(-2px);
+  border-color: var(--accent-blue);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.4), 0 0 28px var(--glow-blue);
+}
+
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.1rem;
+  background-color: var(--bg-nav);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.terminal-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.dot-red { background-color: var(--dot-red); }
+.dot-yellow { background-color: var(--dot-yellow); }
+.dot-green { background-color: var(--dot-green); }
+
+.terminal-title {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.terminal-body {
+  padding: 1.75rem 1.75rem 2rem;
+  font-size: 0.88rem;
+  line-height: 1.95;
+}
+
+.terminal-line {
+  color: var(--text-primary);
+}
+
+.terminal-cmd {
+  color: var(--accent-green);
+  margin-bottom: 0.5rem;
+}
+
+.term-key {
+  color: var(--accent-purple);
+}
+
+/* Single terminal cursor: blinks 5 times after typing finishes, then stays solid */
+.cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 4px;
+  vertical-align: -0.15em;
+  background-color: var(--accent-blue);
+  animation: cursor-blink 0.9s step-end 0.65s 5 forwards;
+}
+
+/* --------------------------------------------------------------------------
+   7. TWO-COLUMN BENTO GRID & CARDS
+   Simple 2-column CSS Grid (instead of 12 columns) achieves the exact
+   asymmetrical layout while staying straightforward to read and explain.
+   -------------------------------------------------------------------------- */
+.grid-asymmetric {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: var(--grid-gap);
+  align-items: stretch;
+}
+
+.grid-even {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--grid-gap);
+  align-items: stretch;
+}
+
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: var(--card-padding);
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.card-accent-top {
+  border-top: 2px solid var(--accent-purple);
+}
+
+/* Education description list */
+.detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.detail-item dt {
+  font-size: 0.78rem;
+  color: var(--accent-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.2rem;
+}
+
+.detail-item dd {
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+/* --------------------------------------------------------------------------
+   8. SKILLS, EXPLORING, ACTIVITIES & INTERESTS
+   -------------------------------------------------------------------------- */
+.skills-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.skill-category {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 0.55rem;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.skill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.42rem 0.85rem;
+  background-color: var(--bg-surface-soft);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  transition: border-color 180ms ease;
+}
+
+.skill-tag:hover {
+  border-color: var(--accent-blue);
+}
+
+.skill-level {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+/* Clean terminal-prefixed list used by Exploring, Activities & Interests */
+.terminal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.terminal-list li {
+  position: relative;
+  padding-left: 1.35rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.terminal-list li::before {
+  content: '>';
+  position: absolute;
+  left: 0;
+  color: var(--accent-purple);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   9. PROJECTS SECTION
+   Featured Bash card spans full width; smaller projects sit underneath.
+   Subtle 3D tilt + lift on hover for tactile polish.
+   -------------------------------------------------------------------------- */
+.section-header {
+  margin-bottom: 1.75rem;
+}
+
+.section-header .section-heading {
+  margin-bottom: 0;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transform: perspective(1000px) translateY(0) rotateX(0deg) rotateY(0deg);
+  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.project-card:hover {
+  transform: perspective(1000px) translateY(-4px) rotateX(1.2deg) rotateY(-0.8deg);
+  border-color: var(--accent-blue);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3), 0 0 24px var(--glow-blue);
+}
+
+.project-featured {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  gap: 2.25rem;
+  margin-bottom: var(--grid-gap);
+}
+
+.project-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.project-path {
+  font-size: 0.82rem;
+  color: var(--accent-green);
+}
+
+.project-title {
+  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.tech-list li {
+  font-size: 0.8rem;
+  color: var(--accent-purple);
+  background-color: var(--bg-surface-soft);
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  padding: 0.25rem 0.65rem;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent-blue);
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.project-link:hover {
+  color: var(--accent-purple);
+  transform: translateX(3px);
+}
+
+/* Minimal symbolic directory box inside the featured Bash card */
+.project-preview {
+  background-color: var(--bg-nav);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.4rem 1.6rem;
+  font-size: 0.88rem;
+}
+
+.preview-header {
+  color: var(--accent-blue);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.preview-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  color: var(--text-secondary);
+}
+
+.tree-branch {
+  color: var(--border-color);
+  margin-right: 0.5rem;
+}
+
+.projects-subgrid {
+  align-items: stretch;
+}
+
+/* --------------------------------------------------------------------------
+   10. CONTACT SECTION & FOOTER
+   Open closing band separated by a crisp divider (no card border) to give
+   the page visual variety.
+   -------------------------------------------------------------------------- */
+.contact-section {
+  margin-top: var(--section-gap);
+  padding-block: var(--section-gap);
+  border-top: 1px solid var(--border-color);
+}
+
+.contact-intro {
+  color: var(--text-secondary);
+  max-width: 56ch;
+  margin-bottom: 2.25rem;
+}
+
+.contact-links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.contact-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.15rem 1.25rem;
+  border-left: 2px solid var(--border-color);
+  background-color: transparent;
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.contact-link:hover {
+  border-left-color: var(--accent-blue);
+  background-color: var(--bg-card);
+  transform: translateX(4px);
+}
+
+.contact-label {
+  font-size: 0.8rem;
+  color: var(--accent-green);
+}
+
+.contact-value {
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.contact-arrow {
+  font-size: 0.9rem;
+  color: var(--accent-blue);
+  margin-top: 0.2rem;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-color);
+  padding-block: 2rem;
+}
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.footer-name {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.footer-note {
+  color: var(--text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   11. CSS-ONLY ANIMATIONS
+   clip-path reveals each monospace line left-to-right without changing its
+   layout box — zero layout shift and zero horizontal overflow.
+   Each steps(N, end) count matches the exact character count of its text.
+   Complete hero reveal finishes at ~660ms (well under 1 second).
+   -------------------------------------------------------------------------- */
+.type-line {
+  display: inline-block;
+}
+
+/* Left hero column */
+.type-hero-cmd {
+  animation: type-reveal 180ms steps(8, end) 0ms both;
+}
+
+.type-hero-name {
+  animation: type-reveal 380ms steps(15, end) 60ms both;
+}
+
+.type-hero-role {
+  animation: type-reveal 340ms steps(25, end) 130ms both;
+}
+
+.type-tagline-1 {
+  animation: type-reveal 340ms steps(23, end) 200ms both;
+}
+
+.type-tagline-2 {
+  animation: type-reveal 400ms steps(34, end) 260ms both;
+}
+
+/* Right terminal window lines */
+.type-term-cmd {
+  animation: type-reveal 180ms steps(17, end) 100ms both;
+}
+
+.type-term-1 {
+  animation: type-reveal 320ms steps(20, end) 150ms both;
+}
+
+.type-term-2 {
+  animation: type-reveal 380ms steps(35, end) 200ms both;
+}
+
+.type-term-3 {
+  animation: type-reveal 280ms steps(16, end) 250ms both;
+}
+
+.type-term-4 {
+  animation: type-reveal 220ms steps(9, end) 300ms both;
+}
+
+.type-term-5 {
+  animation: type-reveal 280ms steps(16, end) 350ms both;
+}
+
+/* Keyframes */
+@keyframes type-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cursor-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 99% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes grid-drift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 56px 56px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   12. RESPONSIVE MEDIA QUERIES
+   Adapts cleanly across laptop/tablet/mobile without JavaScript.
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .hero {
+    min-height: auto;
+    padding-block: 4rem 4.5rem;
+  }
+
+  .hero-layout {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .terminal-window {
+    transform: none;
+  }
+
+  .terminal-stage:hover .terminal-window {
+    transform: translateY(-2px);
+  }
+
+  .project-featured {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .contact-links {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid-asymmetric,
+  .grid-even {
+    grid-template-columns: 1fr;
+  }
+
+  .page-section {
+    padding-block: 1.75rem;
+  }
+
+  .contact-section {
+    margin-top: 2.5rem;
+    padding-block: 3.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Extra scroll offset in case the navbar wraps onto two rows */
+  html {
+    scroll-padding-top: 120px;
+  }
+
+  /* Simplify hero typing animation on narrow screens where text may wrap */
+  .type-line {
+    display: inline;
+    animation: none;
+    clip-path: none;
+  }
+
+  .hero-actions {
+    animation: none;
+  }
+
+  .nav-links {
+    gap: 1.15rem;
+  }
+
+  .terminal-body {
+    padding: 1.25rem;
+    font-size: 0.82rem;
+    overflow-wrap: anywhere;
+  }
+
+  .project-card:hover {
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   13. REDUCED-MOTION ACCESSIBILITY
+   Honors the user's OS setting to minimize motion.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-grid-bg,
+  .type-line,
+  .hero-actions,
+  .cursor {
+    animation: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .terminal-window,
+  .project-card,
+  .btn,
+  .nav-links a,
+  .nav-links a::after,
+  .contact-link,
+  .project-link,
+  .skill-tag {
+    transition: none !important;
+  }
+
+  .terminal-window,
+  .terminal-stage:hover .terminal-window,
+  .project-card:hover {
+    transform: none !important;
+  }
+}

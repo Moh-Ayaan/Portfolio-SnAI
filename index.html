@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="Mohammed Ayaan — First-year CSE (AI/ML) undergraduate portfolio built with vanilla HTML and CSS."
+  >
+  <title>Mohammed Ayaan — Portfolio</title>
+
+  <!-- Google Fonts: JetBrains Mono (falls back to system monospace when offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Single stylesheet — no JavaScript or external frameworks -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <!-- Accessibility link: lets keyboard users jump past the sticky navbar -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- =====================================================================
+       NAVIGATION BAR
+       Sticky header with smooth anchor links to sections on the same page
+       ===================================================================== -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary navigation">
+      <a class="nav-logo" href="#top">~/ayaan_</a>
+
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- ===================================================================
+         HERO SECTION
+         Spacious two-column intro with a subtle CSS gradient grid behind it
+         =================================================================== -->
+    <section class="hero" aria-label="Introduction">
+      <!-- Purely decorative background layer animated with CSS only -->
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+
+      <div class="container hero-layout">
+        <!-- Left column: identity, tagline, and primary anchor buttons -->
+        <div class="hero-copy">
+          <p class="terminal-prompt">
+            <span class="type-line type-hero-cmd">$ whoami</span>
+          </p>
+
+          <h1 class="hero-name">
+            <span class="type-line type-hero-name">Mohammed Ayaan.</span>
+          </h1>
+
+          <p class="hero-role">
+            <span class="type-line type-hero-role">CSE (AI/ML) Undergraduate</span>
+          </p>
+
+          <p class="hero-tagline">
+            <span class="tagline-row">
+              <span class="type-line type-tagline-1">Building smart systems.</span>
+            </span>
+            <span class="tagline-row">
+              <span class="type-line type-tagline-2">Learning to break and secure them.</span>
+            </span>
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">Explore projects</a>
+            <a class="btn btn-secondary" href="#contact">Contact me</a>
+          </div>
+        </div>
+
+        <!-- Right column: decorative terminal info window (non-interactive) -->
+        <div class="terminal-stage">
+          <div class="terminal-window" role="region" aria-label="Profile summary">
+            <div class="terminal-bar">
+              <div class="terminal-dots" aria-hidden="true">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <span class="terminal-title">ayaan@mac ~</span>
+            </div>
+
+            <div class="terminal-body">
+              <p class="terminal-line terminal-cmd">
+                <span class="type-line type-term-cmd">$ cat profile.txt</span>
+              </p>
+              <p class="terminal-line">
+                <span class="type-line type-term-1"><span class="term-key">Name:</span> Mohammed Ayaan</span>
+              </p>
+              <p class="terminal-line">
+                <span class="type-line type-term-2"><span class="term-key">Education:</span> Computer Science (AI/ML)</span>
+              </p>
+              <p class="terminal-line">
+                <span class="type-line type-term-3"><span class="term-key">Year:</span> First Year</span>
+              </p>
+              <p class="terminal-line">
+                <span class="type-line type-term-4"><span class="term-key">OS:</span> macOS</span>
+              </p>
+              <p class="terminal-line">
+                <span class="type-line type-term-5"><span class="term-key">Learning:</span> Python</span><span class="cursor" aria-hidden="true"></span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         BENTO ROW 1: ABOUT ME & EDUCATION
+         Asymmetrical two-column CSS Grid (1.4fr / 1fr)
+         =================================================================== -->
+    <section class="page-section" aria-label="About and education">
+      <div class="container grid-asymmetric">
+        <article id="about" class="card">
+          <p class="terminal-prompt">$ cat about.txt</p>
+          <h2 class="section-heading">Driven by curiosity.</h2>
+          <p class="body-copy">
+            I'm a first-year Computer Science student at Newton School of Technology,
+            Hyderabad. I'm currently learning programming and exploring the foundations
+            of artificial intelligence and computer systems.
+          </p>
+          <p class="body-copy">
+            I'm curious about how technology works, how it has evolved and how it can
+            be used to solve real-world problems.
+          </p>
+        </article>
+
+        <article id="education" class="card card-accent-top">
+          <p class="terminal-prompt">$ cat education.txt</p>
+          <h2 class="card-heading">Education</h2>
+          <dl class="detail-list">
+            <div class="detail-item">
+              <dt>Institution</dt>
+              <dd>Newton School of Technology, Hyderabad</dd>
+            </div>
+            <div class="detail-item">
+              <dt>Program</dt>
+              <dd>Computer Science (AI/ML)</dd>
+            </div>
+            <div class="detail-item">
+              <dt>Year</dt>
+              <dd>First Year</dd>
+            </div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         BENTO ROW 2: TECHNICAL SKILLS & CURRENTLY EXPLORING
+         Asymmetrical two-column CSS Grid (1.4fr / 1fr)
+         =================================================================== -->
+    <section class="page-section" aria-label="Skills and current learning">
+      <div class="container grid-asymmetric">
+        <article id="skills" class="card">
+          <p class="terminal-prompt">$ ls skills/</p>
+          <h2 class="card-heading">Technical skills</h2>
+
+          <div class="skills-groups">
+            <div class="skill-group">
+              <h3 class="skill-category">Programming</h3>
+              <ul class="tag-list">
+                <li class="skill-tag">
+                  <span>Python</span>
+                  <span class="skill-level">Currently learning</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="skill-group">
+              <h3 class="skill-category">Shell scripting</h3>
+              <ul class="tag-list">
+                <li class="skill-tag">
+                  <span>Bash</span>
+                  <span class="skill-level">Basic knowledge</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="skill-group">
+              <h3 class="skill-category">Web development</h3>
+              <ul class="tag-list">
+                <li class="skill-tag">
+                  <span>HTML</span>
+                  <span class="skill-level">Basic knowledge</span>
+                </li>
+                <li class="skill-tag">
+                  <span>CSS</span>
+                  <span class="skill-level">Basic knowledge</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="skill-group">
+              <h3 class="skill-category">Developer tools</h3>
+              <ul class="tag-list">
+                <li class="skill-tag">Git</li>
+                <li class="skill-tag">GitHub</li>
+                <li class="skill-tag">VS Code</li>
+              </ul>
+            </div>
+
+            <div class="skill-group">
+              <h3 class="skill-category">Operating system</h3>
+              <ul class="tag-list">
+                <li class="skill-tag">macOS</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article id="exploring" class="card">
+          <p class="terminal-prompt">$ cat learning.txt</p>
+          <h2 class="card-heading">Currently exploring</h2>
+          <ul class="terminal-list">
+            <li>Fundamentals of artificial intelligence</li>
+            <li>Evolution of computing</li>
+            <li>Computer systems</li>
+            <li>Python programming</li>
+            <li>Foundational research papers in computing</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PROJECTS SECTION
+         Featured full-width card above a balanced two-column row
+         =================================================================== -->
+    <section id="projects" class="page-section" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="terminal-prompt">$ ls projects/</p>
+          <h2 id="projects-title" class="section-heading">Selected projects.</h2>
+        </div>
+
+        <!-- Project 1: Featured full-width card -->
+        <article class="card project-card project-featured">
+          <div class="project-info">
+            <p class="project-path">projects/bash/</p>
+            <h3 class="project-title">Exercism Bash Track Contributions</h3>
+            <p class="body-copy">
+              An academic open-source contribution project involving testing,
+              documentation, code improvements and optimization of existing Bash
+              exercises.
+            </p>
+            <ul class="tech-list" aria-label="Technologies used">
+              <li>Bash</li>
+              <li>Git</li>
+              <li>GitHub</li>
+            </ul>
+            <a
+              class="project-link"
+              href="https://github.com/Moh-Ayaan/bash"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Repository <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <!-- Minimal symbolic overview inside featured card (no fabricated results) -->
+          <div class="project-preview" aria-label="Contribution focus areas">
+            <p class="preview-header">~/bash</p>
+            <ul class="preview-tree">
+              <li><span class="tree-branch" aria-hidden="true">├─</span> Testing</li>
+              <li><span class="tree-branch" aria-hidden="true">├─</span> Documentation</li>
+              <li><span class="tree-branch" aria-hidden="true">├─</span> Code improvements</li>
+              <li><span class="tree-branch" aria-hidden="true">└─</span> Optimization</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Projects 2 & 3: Balanced two-column row -->
+        <div class="grid-even projects-subgrid">
+          <article class="card project-card">
+            <p class="project-path">projects/guess-the-number/</p>
+            <h3 class="project-title">Guess the Number</h3>
+            <p class="body-copy">
+              A beginner-level web development project focused on understanding
+              basic website structure and functionality.
+            </p>
+            <ul class="tech-list" aria-label="Technologies used">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+            </ul>
+            <a
+              class="project-link"
+              href="https://github.com/Moh-Ayaan/guess-the-number"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Repository <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="card project-card">
+            <p class="project-path">projects/portfolio/</p>
+            <h3 class="project-title">Personal Portfolio</h3>
+            <p class="body-copy">
+              A responsive, terminal-inspired personal portfolio created entirely
+              using HTML and CSS.
+            </p>
+            <ul class="tech-list" aria-label="Technologies used">
+              <li>HTML</li>
+              <li>CSS</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         BENTO ROW 3: ACTIVITIES & PERSONAL INTERESTS
+         Balanced two-column CSS Grid (1fr / 1fr)
+         =================================================================== -->
+    <section class="page-section" aria-label="Activities and personal interests">
+      <div class="container grid-even">
+        <article id="activities" class="card">
+          <p class="terminal-prompt">$ cat activities.txt</p>
+          <h2 class="card-heading">Activities</h2>
+          <ul class="terminal-list">
+            <li>Smart India Hackathon participation</li>
+            <li>Construct 2.0 participation</li>
+            <li>Open-source contributions</li>
+          </ul>
+        </article>
+
+        <article id="interests" class="card">
+          <p class="terminal-prompt">$ cat interests.txt</p>
+          <h2 class="card-heading">Personal interests</h2>
+          <ul class="terminal-list">
+            <li>Artificial intelligence</li>
+            <li>Cybersecurity</li>
+            <li>Philosophy and thought experiments</li>
+            <li>Entrepreneurship</li>
+            <li>Evolution of technology</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CONTACT SECTION
+         Open full-width closing band (no card border) for visual variety
+         =================================================================== -->
+    <section id="contact" class="contact-section" aria-labelledby="contact-title">
+      <div class="container">
+        <p class="terminal-prompt">$ contact</p>
+        <h2 id="contact-title" class="section-heading">Let's connect.</h2>
+        <p class="contact-intro">
+          Open to conversations about systems, AI, open source, and learning opportunities.
+        </p>
+
+        <!-- Minimal terminal-inspired text links (no SVG icons, no contact form) -->
+        <ul class="contact-links">
+          <li>
+            <a
+              class="contact-link"
+              href="https://github.com/Moh-Ayaan"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="contact-label">github</span>
+              <span class="contact-value">github.com/Moh-Ayaan</span>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="contact-link"
+              href="https://www.linkedin.com/in/mohammed-ayaan-a680a443a/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="contact-label">linkedin</span>
+              <span class="contact-value">in/mohammed-ayaan-a680a443a</span>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="contact-link" href="mailto:ayaan.md8977@gmail.com">
+              <span class="contact-label">email</span>
+              <span class="contact-value">ayaan.md8977@gmail.com</span>
+              <span class="contact-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p class="footer-name">Mohammed Ayaan</p>
+      <p class="footer-note">Built with HTML &amp; CSS.</p>
+    </div>
+  </footer>
+</body>
+</html>
