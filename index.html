@@ -9,7 +9,7 @@
   >
   <title>Mohammed Ayaan — Portfolio</title>
 
-  <!-- Google Fonts: JetBrains Mono (falls back to system monospace when offline) -->
+  <!-- Google Fonts: JetBrains Mono (falls back to system monospace offline) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -17,16 +17,16 @@
     rel="stylesheet"
   >
 
-  <!-- Single stylesheet — no JavaScript or external frameworks -->
+  <!-- Single stylesheet — zero JavaScript, zero frameworks -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
-  <!-- Accessibility link: lets keyboard users jump past the sticky navbar -->
+  <!-- Keyboard accessibility skip link -->
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- =====================================================================
-       NAVIGATION BAR
-       Sticky header with smooth anchor links to sections on the same page
+       STICKY NAVIGATION BAR
+       Minimal top bar with smooth anchor links to page chapters
        ===================================================================== -->
   <header class="site-header">
     <nav class="nav container" aria-label="Primary navigation">
@@ -44,16 +44,17 @@
   <main id="main-content">
     <!-- ===================================================================
          HERO SECTION
-         Spacious two-column intro with a subtle CSS gradient grid behind it
+         Two-column intro with subtle animated CSS grid + 3D terminal window
          =================================================================== -->
     <section class="hero" aria-label="Introduction">
-      <!-- Purely decorative background layer animated with CSS only -->
+      <!-- Purely decorative background layers created with CSS gradients -->
       <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
 
       <div class="container hero-layout">
         <!-- Left column: identity, tagline, and primary anchor buttons -->
         <div class="hero-copy">
-          <p class="terminal-prompt">
+          <p class="hero-prompt">
             <span class="type-line type-hero-cmd">$ whoami</span>
           </p>
 
@@ -80,7 +81,7 @@
           </div>
         </div>
 
-        <!-- Right column: decorative terminal info window (non-interactive) -->
+        <!-- Right column: decorative terminal profile window -->
         <div class="terminal-stage">
           <div class="terminal-window" role="region" aria-label="Profile summary">
             <div class="terminal-bar">
@@ -118,139 +119,132 @@
     </section>
 
     <!-- ===================================================================
-         BENTO ROW 1: ABOUT ME & EDUCATION
-         Asymmetrical two-column CSS Grid (1.4fr / 1fr)
+         CHAPTER 1: ABOUT ME & EDUCATION
+         Open editorial layout paired with a distinct terminal info panel
          =================================================================== -->
-    <section class="page-section" aria-label="About and education">
-      <div class="container grid-asymmetric">
-        <article id="about" class="card">
-          <p class="terminal-prompt">$ cat about.txt</p>
-          <h2 class="section-heading">Driven by curiosity.</h2>
-          <p class="body-copy">
-            I'm a first-year Computer Science student at Newton School of Technology,
-            Hyderabad. I'm currently learning programming and exploring the foundations
-            of artificial intelligence and computer systems.
-          </p>
-          <p class="body-copy">
-            I'm curious about how technology works, how it has evolved and how it can
-            be used to solve real-world problems.
-          </p>
-        </article>
-
-        <article id="education" class="card card-accent-top">
-          <p class="terminal-prompt">$ cat education.txt</p>
-          <h2 class="card-heading">Education</h2>
-          <dl class="detail-list">
-            <div class="detail-item">
-              <dt>Institution</dt>
-              <dd>Newton School of Technology, Hyderabad</dd>
-            </div>
-            <div class="detail-item">
-              <dt>Program</dt>
-              <dd>Computer Science (AI/ML)</dd>
-            </div>
-            <div class="detail-item">
-              <dt>Year</dt>
-              <dd>First Year</dd>
-            </div>
-          </dl>
-        </article>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         BENTO ROW 2: TECHNICAL SKILLS & CURRENTLY EXPLORING
-         Asymmetrical two-column CSS Grid (1.4fr / 1fr)
-         =================================================================== -->
-    <section class="page-section" aria-label="Skills and current learning">
-      <div class="container grid-asymmetric">
-        <article id="skills" class="card">
-          <p class="terminal-prompt">$ ls skills/</p>
-          <h2 class="card-heading">Technical skills</h2>
-
-          <div class="skills-groups">
-            <div class="skill-group">
-              <h3 class="skill-category">Programming</h3>
-              <ul class="tag-list">
-                <li class="skill-tag">
-                  <span>Python</span>
-                  <span class="skill-level">Currently learning</span>
-                </li>
-              </ul>
-            </div>
-
-            <div class="skill-group">
-              <h3 class="skill-category">Shell scripting</h3>
-              <ul class="tag-list">
-                <li class="skill-tag">
-                  <span>Bash</span>
-                  <span class="skill-level">Basic knowledge</span>
-                </li>
-              </ul>
-            </div>
-
-            <div class="skill-group">
-              <h3 class="skill-category">Web development</h3>
-              <ul class="tag-list">
-                <li class="skill-tag">
-                  <span>HTML</span>
-                  <span class="skill-level">Basic knowledge</span>
-                </li>
-                <li class="skill-tag">
-                  <span>CSS</span>
-                  <span class="skill-level">Basic knowledge</span>
-                </li>
-              </ul>
-            </div>
-
-            <div class="skill-group">
-              <h3 class="skill-category">Developer tools</h3>
-              <ul class="tag-list">
-                <li class="skill-tag">Git</li>
-                <li class="skill-tag">GitHub</li>
-                <li class="skill-tag">VS Code</li>
-              </ul>
-            </div>
-
-            <div class="skill-group">
-              <h3 class="skill-category">Operating system</h3>
-              <ul class="tag-list">
-                <li class="skill-tag">macOS</li>
-              </ul>
-            </div>
-          </div>
-        </article>
-
-        <article id="exploring" class="card">
-          <p class="terminal-prompt">$ cat learning.txt</p>
-          <h2 class="card-heading">Currently exploring</h2>
-          <ul class="terminal-list">
-            <li>Fundamentals of artificial intelligence</li>
-            <li>Evolution of computing</li>
-            <li>Computer systems</li>
-            <li>Python programming</li>
-            <li>Foundational research papers in computing</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         PROJECTS SECTION
-         Featured full-width card above a balanced two-column row
-         =================================================================== -->
-    <section id="projects" class="page-section" aria-labelledby="projects-title">
+    <section id="about" class="chapter chapter-about" aria-labelledby="about-heading">
       <div class="container">
-        <div class="section-header">
-          <p class="terminal-prompt">$ ls projects/</p>
-          <h2 id="projects-title" class="section-heading">Selected projects.</h2>
+        <h2 id="about-heading" class="section-command">
+          <span class="scroll-cmd cmd-about">$ cat about.txt</span>
+        </h2>
+
+        <div class="about-layout">
+          <!-- Open text block (no box border) for strong editorial breathing room -->
+          <div class="about-story reveal-up">
+            <p class="about-lead">Driven by curiosity.</p>
+            <p class="body-copy">
+              I'm a first-year Computer Science student at Newton School of Technology,
+              Hyderabad. I'm currently learning programming and exploring the foundations
+              of artificial intelligence and computer systems.
+            </p>
+            <p class="body-copy">
+              I'm curious about how technology works, how it has evolved and how it can
+              be used to solve real-world problems.
+            </p>
+          </div>
+
+          <!-- Distinct recessed education panel (slides in subtly on scroll) -->
+          <aside id="education" class="education-panel reveal-slide-right" aria-label="Education details">
+            <div class="panel-header">
+              <span class="panel-file">education.txt</span>
+              <span class="panel-tag">academic</span>
+            </div>
+
+            <dl class="detail-list">
+              <div class="detail-item">
+                <dt>Institution</dt>
+                <dd>Newton School of Technology, Hyderabad</dd>
+              </div>
+              <div class="detail-item">
+                <dt>Program</dt>
+                <dd>Computer Science (AI/ML)</dd>
+              </div>
+              <div class="detail-item">
+                <dt>Year</dt>
+                <dd>First Year</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CHAPTER 2: TECHNICAL SKILLS
+         Dedicated full-width showcase with 4 individual skill cards + tools
+         =================================================================== -->
+    <section id="skills" class="chapter chapter-skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <h2 id="skills-heading" class="section-command">
+          <span class="scroll-cmd cmd-skills">$ ls skills/</span>
+        </h2>
+
+        <div class="skills-grid">
+          <article class="skill-card skill-blue reveal-skill-1">
+            <span class="skill-symbol" aria-hidden="true">Py</span>
+            <div class="skill-meta">
+              <h3 class="skill-name">Python</h3>
+              <p class="skill-category-label">Programming</p>
+              <p class="skill-status">Currently learning</p>
+            </div>
+          </article>
+
+          <article class="skill-card skill-green reveal-skill-2">
+            <span class="skill-symbol" aria-hidden="true">&gt;_</span>
+            <div class="skill-meta">
+              <h3 class="skill-name">Bash</h3>
+              <p class="skill-category-label">Shell scripting</p>
+              <p class="skill-status">Basic knowledge</p>
+            </div>
+          </article>
+
+          <article class="skill-card skill-purple reveal-skill-3">
+            <span class="skill-symbol" aria-hidden="true">&lt;&gt;</span>
+            <div class="skill-meta">
+              <h3 class="skill-name">HTML</h3>
+              <p class="skill-category-label">Web development</p>
+              <p class="skill-status">Basic knowledge</p>
+            </div>
+          </article>
+
+          <article class="skill-card skill-blue reveal-skill-4">
+            <span class="skill-symbol" aria-hidden="true">{}</span>
+            <div class="skill-meta">
+              <h3 class="skill-name">CSS</h3>
+              <p class="skill-category-label">Web development</p>
+              <p class="skill-status">Basic knowledge</p>
+            </div>
+          </article>
         </div>
 
-        <!-- Project 1: Featured full-width card -->
-        <article class="card project-card project-featured">
-          <div class="project-info">
-            <p class="project-path">projects/bash/</p>
-            <h3 class="project-title">Exercism Bash Track Contributions</h3>
+        <!-- Developer tools & environment displayed cleanly below the 4 cards -->
+        <div class="tools-strip reveal-up">
+          <p class="tools-heading">tools &amp; environment/</p>
+          <ul class="tools-list" aria-label="Developer tools and operating system">
+            <li>Git</li>
+            <li>GitHub</li>
+            <li>VS Code</li>
+            <li>macOS</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CHAPTER 3: PROJECTS
+         Featured Bash showcase + distinct horizontal editorial rows below
+         =================================================================== -->
+    <section id="projects" class="chapter chapter-projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <h2 id="projects-heading" class="section-command">
+          <span class="scroll-cmd cmd-projects">$ ls projects/</span>
+        </h2>
+
+        <!-- Featured Project 1: Exercism Bash Track Contributions -->
+        <article class="project-showcase reveal-scale">
+          <div class="showcase-info">
+            <p class="project-label">featured · projects/bash/</p>
+            <h3 class="showcase-title">Exercism Bash Track Contributions</h3>
             <p class="body-copy">
               An academic open-source contribution project involving testing,
               documentation, code improvements and optimization of existing Bash
@@ -262,7 +256,7 @@
               <li>GitHub</li>
             </ul>
             <a
-              class="project-link"
+              class="btn btn-secondary project-cta"
               href="https://github.com/Moh-Ayaan/bash"
               target="_blank"
               rel="noopener noreferrer"
@@ -271,105 +265,177 @@
             </a>
           </div>
 
-          <!-- Minimal symbolic overview inside featured card (no fabricated results) -->
-          <div class="project-preview" aria-label="Contribution focus areas">
-            <p class="preview-header">~/bash</p>
-            <ul class="preview-tree">
-              <li><span class="tree-branch" aria-hidden="true">├─</span> Testing</li>
-              <li><span class="tree-branch" aria-hidden="true">├─</span> Documentation</li>
-              <li><span class="tree-branch" aria-hidden="true">├─</span> Code improvements</li>
-              <li><span class="tree-branch" aria-hidden="true">└─</span> Optimization</li>
-            </ul>
+          <!-- Minimal terminal-inspired symbolic focus tree (no fabricated results) -->
+          <div class="showcase-terminal" aria-label="Contribution focus areas">
+            <div class="terminal-bar">
+              <div class="terminal-dots" aria-hidden="true">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <span class="terminal-title">~/bash</span>
+            </div>
+            <div class="showcase-terminal-body">
+              <p class="preview-cmd">$ tree -L 1</p>
+              <ul class="preview-tree">
+                <li><span class="tree-branch" aria-hidden="true">├──</span> Testing</li>
+                <li><span class="tree-branch" aria-hidden="true">├──</span> Documentation</li>
+                <li><span class="tree-branch" aria-hidden="true">├──</span> Code improvements</li>
+                <li><span class="tree-branch" aria-hidden="true">└──</span> Optimization</li>
+              </ul>
+            </div>
           </div>
         </article>
 
-        <!-- Projects 2 & 3: Balanced two-column row -->
-        <div class="grid-even projects-subgrid">
-          <article class="card project-card">
-            <p class="project-path">projects/guess-the-number/</p>
-            <h3 class="project-title">Guess the Number</h3>
-            <p class="body-copy">
-              A beginner-level web development project focused on understanding
-              basic website structure and functionality.
-            </p>
-            <ul class="tech-list" aria-label="Technologies used">
-              <li>HTML</li>
-              <li>CSS</li>
-              <li>JavaScript</li>
-            </ul>
-            <a
-              class="project-link"
-              href="https://github.com/Moh-Ayaan/guess-the-number"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View Repository <span aria-hidden="true">↗</span>
-            </a>
+        <!-- Secondary Projects: Distinct horizontal editorial rows -->
+        <div class="project-rows">
+          <article class="project-row reveal-up">
+            <div class="project-row-head">
+              <p class="project-label">projects/guess-the-number/</p>
+              <h3 class="project-row-title">Guess the Number</h3>
+              <ul class="tech-list" aria-label="Technologies used">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+              </ul>
+            </div>
+
+            <div class="project-row-body">
+              <p class="body-copy">
+                A beginner-level web development project focused on understanding
+                basic website structure and functionality.
+              </p>
+              <a
+                class="project-link"
+                href="https://github.com/Moh-Ayaan/guess-the-number"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View Repository <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </article>
 
-          <article class="card project-card">
-            <p class="project-path">projects/portfolio/</p>
-            <h3 class="project-title">Personal Portfolio</h3>
-            <p class="body-copy">
-              A responsive, terminal-inspired personal portfolio created entirely
-              using HTML and CSS.
-            </p>
-            <ul class="tech-list" aria-label="Technologies used">
-              <li>HTML</li>
-              <li>CSS</li>
-            </ul>
+          <article class="project-row project-row-alt reveal-up">
+            <div class="project-row-head">
+              <p class="project-label">projects/portfolio/</p>
+              <h3 class="project-row-title">Personal Portfolio</h3>
+              <ul class="tech-list" aria-label="Technologies used">
+                <li>HTML</li>
+                <li>CSS</li>
+              </ul>
+            </div>
+
+            <div class="project-row-body">
+              <p class="body-copy">
+                A responsive, terminal-inspired personal portfolio created entirely
+                using HTML and CSS.
+              </p>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         BENTO ROW 3: ACTIVITIES & PERSONAL INTERESTS
-         Balanced two-column CSS Grid (1fr / 1fr)
+         CHAPTER 4: CURRENTLY EXPLORING
+         Dedicated full-width ruled index list (distinct from cards & timeline)
          =================================================================== -->
-    <section class="page-section" aria-label="Activities and personal interests">
-      <div class="container grid-even">
-        <article id="activities" class="card">
-          <p class="terminal-prompt">$ cat activities.txt</p>
-          <h2 class="card-heading">Activities</h2>
-          <ul class="terminal-list">
-            <li>Smart India Hackathon participation</li>
-            <li>Construct 2.0 participation</li>
-            <li>Open-source contributions</li>
-          </ul>
-        </article>
+    <section id="exploring" class="chapter chapter-exploring" aria-labelledby="exploring-heading">
+      <div class="container">
+        <h2 id="exploring-heading" class="section-command">
+          <span class="scroll-cmd cmd-learning">$ cat learning.txt</span>
+        </h2>
 
-        <article id="interests" class="card">
-          <p class="terminal-prompt">$ cat interests.txt</p>
-          <h2 class="card-heading">Personal interests</h2>
-          <ul class="terminal-list">
-            <li>Artificial intelligence</li>
-            <li>Cybersecurity</li>
-            <li>Philosophy and thought experiments</li>
-            <li>Entrepreneurship</li>
-            <li>Evolution of technology</li>
-          </ul>
-        </article>
+        <ul class="learning-index">
+          <li class="reveal-wipe">
+            <span class="index-marker" aria-hidden="true">~</span>
+            <span>Fundamentals of artificial intelligence</span>
+          </li>
+          <li class="reveal-wipe">
+            <span class="index-marker" aria-hidden="true">~</span>
+            <span>Evolution of computing</span>
+          </li>
+          <li class="reveal-wipe">
+            <span class="index-marker" aria-hidden="true">~</span>
+            <span>Computer systems</span>
+          </li>
+          <li class="reveal-wipe">
+            <span class="index-marker" aria-hidden="true">~</span>
+            <span>Python programming</span>
+          </li>
+          <li class="reveal-wipe">
+            <span class="index-marker" aria-hidden="true">~</span>
+            <span>Foundational research papers in computing</span>
+          </li>
+        </ul>
       </div>
     </section>
 
     <!-- ===================================================================
-         CONTACT SECTION
-         Open full-width closing band (no card border) for visual variety
+         CHAPTER 5: ACTIVITIES
+         Clean vertical timeline with sequential scroll reveal
          =================================================================== -->
-    <section id="contact" class="contact-section" aria-labelledby="contact-title">
+    <section id="activities" class="chapter chapter-activities" aria-labelledby="activities-heading">
       <div class="container">
-        <p class="terminal-prompt">$ contact</p>
-        <h2 id="contact-title" class="section-heading">Let's connect.</h2>
-        <p class="contact-intro">
+        <h2 id="activities-heading" class="section-command">
+          <span class="scroll-cmd cmd-activities">$ cat activities.txt</span>
+        </h2>
+
+        <ol class="timeline">
+          <li class="timeline-item reveal-slide-left">
+            <p class="timeline-title">Smart India Hackathon participation</p>
+          </li>
+          <li class="timeline-item reveal-slide-left">
+            <p class="timeline-title">Construct 2.0 participation</p>
+          </li>
+          <li class="timeline-item reveal-slide-left">
+            <p class="timeline-title">Open-source contributions</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CHAPTER 6: PERSONAL INTERESTS
+         Spacious typographic display list (no boxes, no timeline)
+         =================================================================== -->
+    <section id="interests" class="chapter chapter-interests" aria-labelledby="interests-heading">
+      <div class="container">
+        <h2 id="interests-heading" class="section-command">
+          <span class="scroll-cmd cmd-interests">$ cat interests.txt</span>
+        </h2>
+
+        <ul class="interests-stream">
+          <li class="interest-item reveal-wipe">Artificial intelligence</li>
+          <li class="interest-item reveal-wipe">Cybersecurity</li>
+          <li class="interest-item reveal-wipe">Philosophy and thought experiments</li>
+          <li class="interest-item reveal-wipe">Entrepreneurship</li>
+          <li class="interest-item reveal-wipe">Evolution of technology</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CHAPTER 7: CONTACT
+         Memorable closing band with strong typography & terminal text links
+         =================================================================== -->
+    <section id="contact" class="chapter chapter-contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <h2 id="contact-heading" class="section-command">
+          <span class="scroll-cmd cmd-contact">$ contact</span>
+        </h2>
+
+        <p class="contact-headline reveal-up">Let's connect.</p>
+        <p class="contact-intro reveal-up">
           Open to conversations about systems, AI, open source, and learning opportunities.
         </p>
 
-        <!-- Minimal terminal-inspired text links (no SVG icons, no contact form) -->
-        <ul class="contact-links">
-          <li>
+        <!-- Clean terminal-inspired text links (no inline SVGs, no contact form) -->
+        <ul class="contact-rows">
+          <li class="reveal-up">
             <a
-              class="contact-link"
+              class="contact-row"
               href="https://github.com/Moh-Ayaan"
               target="_blank"
               rel="noopener noreferrer"
@@ -379,9 +445,9 @@
               <span class="contact-arrow" aria-hidden="true">↗</span>
             </a>
           </li>
-          <li>
+          <li class="reveal-up">
             <a
-              class="contact-link"
+              class="contact-row"
               href="https://www.linkedin.com/in/mohammed-ayaan-a680a443a/"
               target="_blank"
               rel="noopener noreferrer"
@@ -391,8 +457,8 @@
               <span class="contact-arrow" aria-hidden="true">↗</span>
             </a>
           </li>
-          <li>
-            <a class="contact-link" href="mailto:ayaan.md8977@gmail.com">
+          <li class="reveal-up">
+            <a class="contact-row" href="mailto:ayaan.md8977@gmail.com">
               <span class="contact-label">email</span>
               <span class="contact-value">ayaan.md8977@gmail.com</span>
               <span class="contact-arrow" aria-hidden="true">→</span>
